@@ -1,0 +1,28 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+      - name: 格式與 go.mod
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -d .; exit 1; }
+          go mod tidy -diff
+      - run: go vet ./...
+      - run: go test -race -count=1 ./...
+      - name: 已知漏洞
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...

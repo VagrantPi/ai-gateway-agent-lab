@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Invoice",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reason", "invoice_no", "issued_on", "due_on", "currency", "total"],
+  "properties": {
+    "reason": { "type": "string", "description": "先說明從哪一段文字找到這些資料" },
+    "invoice_no": { "type": "string", "minLength": 1 },
+    "issued_on": { "type": "string", "format": "date" },
+    "due_on": { "type": "string", "format": "date" },
+    "currency": { "type": "string", "enum": ["TWD", "USD", "JPY"] },
+    "total": { "type": "integer", "minimum": 1, "maximum": 10000000, "description": "總金額，使用該幣別的整數單位" }
+  }
+}
